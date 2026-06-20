@@ -1,0 +1,365 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NathanDev | Solutions de Devis Professionnels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0044bb;
+            --primary-light: #e6f0ff;
+            --accent: #00d2ff;
+            --bg-dark: #0a0e17;
+            --text-light: #f8f9fa;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1a2a44 0%, #0a0e17 100%);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        /* 3D Floating Circle & Photo */
+        .photo-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin-bottom: 40px;
+            z-index: 10;
+            perspective: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .floating-circle {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            padding: 8px;
+            box-shadow: 0 0 50px rgba(0, 102, 255, 0.5);
+            animation: float 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        .floating-circle:hover {
+            transform: rotateY(15deg) rotateX(15deg) scale(1.05);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--bg-dark);
+            display: block;
+        }
+
+        /* Bubbles Animation */
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(0, 210, 255, 0.3);
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: bubbleFloat var(--duration) linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes bubbleFloat {
+            0% { transform: translateY(100px) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-500px) scale(1.5); opacity: 0; }
+        }
+
+        /* Content */
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 5;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .typewriter {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn-premium {
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--glass);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Feature Grid */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            text-align: left;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.3);
+        }
+
+        .glass-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .glass-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 80px;
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .photo-container { width: 220px; height: 220px; }
+            .btn-group { 
+                flex-direction: column; 
+                width: 100%;
+                max-width: 300px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+            .stat-item {
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                padding-bottom: 20px;
+            }
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .hero {
+                padding-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            
+            <center>
+                <div class="photo-container">
+                    <div class="bubbles" id="bubbles"></div>
+                    <div class="floating-circle">
+                        <img src="{% static 'img/moi.jpeg' %}" alt="Nathan" class="profile-img">
+                    </div>
+                </div>
+            </center>
+
+            <h1>L'Élite du Devis en Ligne</h1>
+            <span class="typewriter">RAPIDE • PROFESSIONNEL • SÉCURISÉ</span>
+            
+            <div class="btn-group">
+                <a href="{% url 'inscription' %}" class="btn-premium btn-primary">
+                    <i class="fas fa-rocket mr-2"></i> Commencer Gratuitement
+                </a>
+                <a href="{% url 'connexion' %}" class="btn-premium btn-secondary">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Se Connecter
+                </a>
+            </div>
+
+            <div class="feature-grid">
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                    <h3>Génération Instantanée</h3>
+                    <p>Créez vos devis PDF et Word en moins de 60 secondes avec une interface fluide et intuitive.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Gestion Clientèle</h3>
+                    <p>Suivez vos prospects et clients fidèles avec un tableau de bord complet et structuré.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                    <h3>Statistiques Avancées</h3>
+                    <p>Analysez votre performance commerciale grâce à nos outils de reporting intégrés.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <h2>+1.2k</h2>
+                    <p>Utilisateurs</p>
+                </div>
+                <div class="stat-item">
+                    <h2>99%</h2>
+                    <p>Satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <h2>24/7</h2>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Generate bubbles dynamically
+        const bubbleContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 20; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 30 + 10;
+            const duration = Math.random() * 4 + 3;
+            const left = Math.random() * 100;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${left}%`;
+            bubble.style.bottom = `-20px`;
+            bubble.style.setProperty('--duration', `${duration}s`);
+            bubble.style.animationDelay = `${Math.random() * 5}s`;
+            bubbleContainer.appendChild(bubble);
+        }
+    </script>
+
+</body>
+</html>

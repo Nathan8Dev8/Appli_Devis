@@ -1,0 +1,109 @@
+{% extends 'gestion/index.html' %}
+
+{% block css %}
+{{ block.super }}
+<style>
+    .search-result-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        border: 1px solid #edf2f7;
+        margin-top: 2rem;
+        overflow: hidden;
+    }
+    
+    .section-header {
+        background: linear-gradient(to right, #0066ff, #00d2ff);
+        color: white;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .result-list {
+        padding: 0;
+    }
+
+    .result-item {
+        padding: 25px 30px;
+        border-bottom: 1px solid #f1f5f9;
+        transition: all 0.3s;
+        display: block;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .result-item:hover {
+        background: #f8fafc;
+        transform: translateX(10px);
+        color: #0066ff;
+    }
+
+    .result-item:last-child {
+        border-bottom: none;
+    }
+
+    .client-badge {
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: rgba(0, 102, 255, 0.1);
+        color: #0066ff;
+    }
+
+    .no-results {
+        padding: 60px 30px;
+        text-align: center;
+        color: #64748b;
+    }
+
+    .no-results i {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        display: block;
+        opacity: 0.5;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="search-result-card">
+    <div class="section-header">
+        <h4 class="mb-0">
+            <i class="fas fa-search me-2"></i> 
+            Résultats pour : <span class="fw-light">"{{ query }}"</span>
+        </h4>
+        <span class="badge bg-white text-primary rounded-pill px-3 py-2">{{ clients|length }} trouvé(s)</span>
+    </div>
+
+    <div class="result-list">
+        {% for client in clients %}
+        <a href="{% url 'detail_client' client.id %}" class="result-item">
+            <div class="d-flex w-100 justify-content-between align-items-center mb-2">
+                <h5 class="mb-0 fw-bold">{{ client.nom }}</h5>
+                <span class="client-badge">{{ client.type }}</span>
+            </div>
+            <div class="d-flex align-items-center text-muted small">
+                <span class="me-3"><i class="fas fa-envelope me-1"></i> {{ client.email }}</span>
+                <span><i class="fas fa-map-marker-alt me-1"></i> {{ client.lieu }}</span>
+            </div>
+        </a>
+        {% empty %}
+        <div class="no-results">
+            <i class="fas fa-user-slash"></i>
+            <h5>Aucun client trouvé</h5>
+            <p class="mb-0">Essayez avec un nom ou une adresse email différente.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="mt-4 text-center">
+    <a href="{% url 'accueil' %}" class="btn btn-link text-decoration-none">
+        <i class="fas fa-arrow-left me-2"></i> Retour au tableau de bord
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'gestion/index.html' %}
+
+{% block css %}
+{{ block.super }}
+<style>
+    .page-title {
+        background: linear-gradient(to right, #ffffff, #f8fafc);
+        border-left: 5px solid #00d2ff;
+        padding: 15px 25px;
+        border-radius: 0 15px 15px 0;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+
+    .devis-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 25px;
+        width: 100%;
+    }
+
+    .devis-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 25px;
+        border: 1px solid #edf2f7;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .devis-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 210, 255, 0.1);
+        border-color: #00d2ff;
+    }
+
+    .devis-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .devis-title {
+        color: #1e293b;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: color 0.3s;
+    }
+
+    .devis-card:hover .devis-title {
+        color: #0066ff;
+    }
+
+    .statut-badge {
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .statut-en_cours { background: #fef3c7; color: #92400e; }
+    .statut-valide { background: #dcfce7; color: #166534; }
+    .statut-refuse { background: #fee2e2; color: #991b1b; }
+
+    .devis-meta {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 15px;
+    }
+
+    .devis-meta p {
+        margin-bottom: 5px;
+    }
+
+    .total-section {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .total-amount {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #0fbcf9;
+    }
+
+    .devis-number {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 40px;
+        background: #f8fafc;
+        border-radius: 30px;
+        border: 2px dashed #e2e8f0;
+        width: 100%;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="page-title">
+    <h3 class="mb-0 fw-bold"><i class="fas fa-file-invoice-dollar me-2 text-info"></i> Historique des Devis</h3>
+</div>
+
+<div class="devis-grid">
+    {% if deviss %}
+        {% for devis in deviss %}
+            <div class="devis-card">
+                <div class="devis-header">
+                    <a href="{% url 'detail' devis.numero %}" class="devis-title">
+                        {{ devis.objet_devis|truncatechars:40 }}
+                    </a>
+                    {% if devis.statut == 'en_cours' %}
+                        <span class="statut-badge statut-en_cours">En cours</span>
+                    {% elif devis.statut == 'valide' %}
+                        <span class="statut-badge statut-valide">Validé</span>
+                    {% elif devis.statut == 'refuse' %}
+                        <span class="statut-badge statut-refuse">Refusé</span>
+                    {% else %}
+                        <span class="statut-badge bg-secondary text-white">{{ devis.statut }}</span>
+                    {% endif %}
+                </div>
+                
+                <div class="devis-meta">
+                    <p><i class="fas fa-user-tie me-2 opacity-50"></i> <strong>Client:</strong> {{ devis.id_client.nom }}</p>
+                    <p><i class="fas fa-calendar-alt me-2 opacity-50"></i> <strong>Date:</strong> {{ devis.date_creation|date:"d M Y" }}</p>
+                </div>
+
+                <div class="total-section">
+                    <span class="devis-number">#{{ devis.get_numero_sequentiel }}</span>
+                    <div class="total-amount">
+                        {{ devis.total_ttc|floatformat:2 }} <small>fcfa</small>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-file-invoice-dollar fa-4x text-muted mb-4 opacity-25"></i>
+            <h3>Aucun devis trouvé</h3>
+            <p class="text-muted">Vous n'avez pas encore généré de devis pour vos clients.</p>
+            <a href="{% url 'afficher_devis' %}" class="btn btn-info text-white rounded-pill px-4 mt-3">
+                <i class="fas fa-plus me-2"></i> Créer mon premier devis
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

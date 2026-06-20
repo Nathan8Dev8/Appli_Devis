@@ -1,0 +1,160 @@
+{% extends 'gestion/index.html' %}
+
+{% block css %}
+{{ block.super }}
+<style>
+    .detail-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        border: 1px solid #edf2f7;
+        margin-top: 2rem;
+    }
+    
+    .section-header {
+        background: linear-gradient(to right, #0066ff, #00d2ff);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 20px 20px 0 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .info-body {
+        padding: 40px;
+    }
+
+    .info-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 1.1rem;
+    }
+
+    .info-label {
+        width: 30%;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .info-value {
+        width: 70%;
+        color: #1e293b;
+        font-weight: 500;
+    }
+
+    .badge-status {
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        background: rgba(0, 102, 255, 0.1);
+        color: #0066ff;
+        text-transform: uppercase;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-edit {
+        background: #0066ff;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-delete {
+        background: #fff1f2;
+        color: #e11d48;
+        border: 1px solid #fecdd3;
+        border-radius: 12px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+    .btn-delete:hover {
+        background: #be123c;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="detail-card">
+    <div class="section-header">
+        <h4 class="mb-0"><i class="fas fa-id-card me-2"></i> Détails Profil Client</h4>
+        <div class="action-buttons">
+            <a href="{% url 'modifier' client.id %}" class="btn-edit text-decoration-none">
+                <i class="fas fa-edit me-1"></i> Modifier
+            </a>
+            <a href="{% url 'delete' client.id %}" class="btn-delete text-decoration-none" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce client ?')">
+                <i class="fas fa-trash-alt me-1"></i> Supprimer
+            </a>
+        </div>
+    </div>
+
+    <div class="info-body">
+        <div class="info-row">
+            <div class="info-label">Type de Client</div>
+            <div class="info-value">
+                <span class="badge-status">{{ client.type }}</span>
+            </div>
+        </div>
+
+        {% if client.type == 'particulier' %}
+            <div class="info-row">
+                <div class="info-label">Nom complet</div>
+                <div class="info-value">{{ particulier.nom }} {{ particulier.prenom }}</div>
+            </div>
+        {% else %}
+            <div class="info-row">
+                <div class="info-label">Raison Sociale</div>
+                <div class="info-value">{{ entreprise.nom }}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Immatriculation</div>
+                <div class="info-value">{{ entreprise.immatriculation }}</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Date de Création</div>
+                <div class="info-value">{{ entreprise.date_creation|date:"d F Y" }}</div>
+            </div>
+        {% endif %}
+
+        <div class="info-row">
+            <div class="info-label">Adresse / Lieu</div>
+            <div class="info-value">{{ client.lieu }}</div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">E-mail</div>
+            <div class="info-value text-primary fw-bold">{{ client.email }}</div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-label">Contact</div>
+            <div class="info-value">{{ client.contact1 }}</div>
+        </div>
+
+        <div class="info-row" style="border-bottom: none;">
+            <div class="info-label">Notes</div>
+            <div class="info-value text-muted italic">
+                {{ client.infos_supp|default:"Aucune note supplémentaire." }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'liste_client' %}" class="btn btn-outline-secondary rounded-pill px-4">
+        <i class="fas fa-arrow-left me-2"></i> Retour à la liste
+    </a>
+</div>
+{% endblock %}

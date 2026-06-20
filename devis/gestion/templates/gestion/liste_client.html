@@ -1,0 +1,165 @@
+{% extends 'gestion/index.html' %}
+
+{% block css %}
+    {{ block.super }}
+<style>
+    .page-title {
+        background: linear-gradient(to right, #ffffff, #f8fafc);
+        border-left: 5px solid #0066ff;
+        padding: 15px 25px;
+        border-radius: 0 15px 15px 0;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+
+    .client-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 25px;
+        width: 100%;
+    }
+
+    .client-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 25px;
+        border: 1px solid #edf2f7;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .client-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 102, 255, 0.08);
+        border-color: #0066ff;
+    }
+
+    .client-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, transparent 50%, rgba(0, 102, 255, 0.03) 50%);
+        z-index: 0;
+    }
+
+    .client-info h5 {
+        margin-bottom: 5px;
+        color: #1e293b;
+    }
+
+    .client-link {
+        color: #1e293b;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .client-card:hover .client-link {
+        color: #0066ff;
+    }
+
+    .type-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 15px;
+    }
+
+    .type-particulier { background: #e0f2fe; color: #0369a1; }
+    .type-entreprise { background: #fef3c7; color: #92400e; }
+
+    .contact-info {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #f1f5f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #64748b;
+        font-size: 0.9rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 40px;
+        background: #f8fafc;
+        border-radius: 30px;
+        border: 2px dashed #e2e8f0;
+    }
+
+    .empty-state i {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="page-title">
+    <h3 class="mb-0 fw-bold"><i class="fas fa-users-cog me-2 text-primary"></i> Répertoire des Clients</h3>
+</div>
+
+<div class="client-grid">
+    {% if not particuliers and not entreprises %}
+        <div class="empty-state w-100">
+            <i class="fas fa-users-slash"></i>
+            <h4>Aucun client enregistré</h4>
+            <p class="text-muted">Commencez par ajouter votre premier client pour générer des devis.</p>
+            <button class="btn btn-primary rounded-pill px-4" id="btn-add-shortcut">
+                <i class="fas fa-plus me-2"></i> Ajouter un client
+            </button>
+        </div>
+    {% else %}
+
+        {% for particulier in particuliers %}
+            <div class="client-card">
+                <div>
+                    <span class="type-badge type-particulier">Particulier</span>
+                    <div class="client-info">
+                        <h5><a href="{% url 'detail_client' particulier.id %}" class="client-link">{{ particulier.nom }} {{ particulier.prenom }}</a></h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-1"></i> {{ particulier.lieu }}</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <span><i class="fas fa-envelope me-1"></i> {{ particulier.email|truncatechars:20 }}</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-phone-alt me-1"></i> {{ particulier.contact1 }}</span>
+                </div>
+            </div>
+        {% endfor %}
+
+        {% for entreprise in entreprises %}
+            <div class="client-card">
+                <div>
+                    <span class="type-badge type-entreprise">Entreprise</span>
+                    <div class="client-info">
+                        <h5><a href="{% url 'detail_client' entreprise.id %}" class="client-link">{{ entreprise.nom }}</a></h5>
+                        <p class="text-muted small mb-0"><i class="fas fa-building me-1"></i> {{ entreprise.immatriculation }}</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <span><i class="fas fa-envelope me-1"></i> {{ entreprise.email|truncatechars:20 }}</span>
+                    <span class="fw-bold text-dark"><i class="fas fa-phone-alt me-1"></i> {{ entreprise.contact1 }}</span>
+                </div>
+            </div>
+        {% endfor %}
+
+    {% endif %}
+</div>
+
+<script>
+    document.getElementById('btn-add-shortcut')?.addEventListener('click', function() {
+        document.getElementById('insert').click();
+    });
+</script>
+{% endblock %}
